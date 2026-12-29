@@ -63,15 +63,16 @@ public class BaseJpaRepositoryImpl<T extends BaseEntity, ID> extends SimpleJpaRe
         Root<T> root = query.from( getDomainClass() );
         query.select( cb.count( root ) ).where( cb.equal( root.get( "externalId" ), externalId ) );
 
-        return entityManager.createQuery( query ).getSingleResult() > 0;
+        Long count = entityManager.createQuery( query ).getSingleResult();
+        return count != null && count > 0;
     }
 
     @Override
     @Transactional
-    public void deleteByExternalId( UUID externalId ) {
+    public int deleteByExternalId( UUID externalId ) {
 
         if ( externalId == null ) {
-            return;
+            return 0;
         }
 
         CriteriaBuilder cb = entityManager.getCriteriaBuilder();
@@ -79,6 +80,6 @@ public class BaseJpaRepositoryImpl<T extends BaseEntity, ID> extends SimpleJpaRe
         Root<T> root = delete.from( getDomainClass() );
         delete.where( cb.equal( root.get( "externalId" ), externalId ) );
 
-        entityManager.createQuery( delete ).executeUpdate();
+        return entityManager.createQuery( delete ).executeUpdate();
     }
 }

@@ -28,5 +28,5 @@ public interface BaseJpaRepository<T extends BaseEntity, ID> extends JpaReposito
 
     boolean existsByExternalId( UUID externalId );
 
-    void deleteByExternalId( UUID externalId );
+    int deleteByExternalId( UUID externalId );
 }

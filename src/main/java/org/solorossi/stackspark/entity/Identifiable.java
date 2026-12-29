@@ -5,5 +5,5 @@ package org.solorossi.stackspark.entity;
  */
 public interface Identifiable {
 
-    Long getID();
+    Long getId();
 }
