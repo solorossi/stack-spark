@@ -6,6 +6,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 /**
  * This class is an abstract base service class using Java generics that provides standard transactional
@@ -50,5 +51,21 @@ public abstract class BaseService<T extends BaseEntity, ID, R extends BaseJpaRep
     public void deleteById( ID id ) {
 
         repository.deleteById( id );
+    }
+
+    public Optional<T> findByExternalId( UUID externalId ) {
+
+        return repository.findByExternalId( externalId );
+    }
+
+    public boolean existsByExternalId( UUID externalId ) {
+
+        return repository.existsByExternalId( externalId );
+    }
+
+    @Transactional
+    public int deleteByExternalId( UUID externalId ) {
+
+        return repository.deleteByExternalId( externalId );
     }
 }

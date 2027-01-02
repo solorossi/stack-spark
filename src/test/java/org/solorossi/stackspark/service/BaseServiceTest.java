@@ -8,7 +8,9 @@ import org.solorossi.stackspark.repository.BaseJpaRepository;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -68,7 +70,41 @@ public class BaseServiceTest {
         verify( repository ).deleteById( 1L );
     }
 
-    // TODO add tests for external ID
+    @Test
+    void findByExternalId_returnsEntityWhenFound() {
+
+        ConcreteEntity expected = new ConcreteEntity();
+        expected.setId( 1L );
+        UUID targetExternalId = expected.getExternalId();
+        when( repository.findByExternalId( targetExternalId ) ).thenReturn( Optional.of( expected ) );
+
+        Optional<ConcreteEntity> result = service.findByExternalId( targetExternalId );
+        assertTrue( result.isPresent() );
+        assertEquals( targetExternalId, result.get().getExternalId() );
+    }
+
+    @Test
+    void existsByExternalId_returnsCorrectValue() {
+
+        UUID validExternalId = UUID.randomUUID();
+        UUID invalidExternalId = UUID.randomUUID();
+        when( repository.existsByExternalId( validExternalId ) ).thenReturn( true );
+
+        assertThat( service.existsByExternalId( validExternalId ) ).isTrue();
+        assertThat( service.existsByExternalId( invalidExternalId ) ).isFalse();
+    }
+
+    @Test
+    void deleteByExternalId_deletesEntity() {
+
+        UUID targetExternalId = UUID.randomUUID();
+        when( repository.deleteByExternalId( targetExternalId ) ).thenReturn( 1 );
+
+        int deletedCount = service.deleteByExternalId( targetExternalId );
+
+        assertThat( deletedCount ).isEqualTo( 1 );
+        verify( repository ).deleteByExternalId( targetExternalId );
+    }
 
     static class ConcreteEntity extends BaseEntity {
 
