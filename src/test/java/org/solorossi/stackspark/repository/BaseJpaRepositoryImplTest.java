@@ -139,7 +139,7 @@ public class BaseJpaRepositoryImplTest {
         int deletedCount = repository.deleteByExternalId( null );
         assertThat( deletedCount ).isEqualTo( 0 );
 
-        // Stub the CriteriaDelete chain..
+        // Stub the CriteriaDelete chain.
         when( entityManager.getCriteriaBuilder() ).thenReturn( criteriaBuilder );
         when( criteriaBuilder.createCriteriaDelete( ConcreteEntity.class ) ).thenReturn( criteriaDelete );
         when( criteriaDelete.from( ConcreteEntity.class ) ).thenReturn( root );

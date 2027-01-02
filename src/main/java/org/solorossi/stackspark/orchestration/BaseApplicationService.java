@@ -14,7 +14,7 @@ public abstract class BaseApplicationService {
     // Spring will automatically invoke this method on the subclass instance
     // right after the subclass constructor finishes.
     @Autowired
-    public final void setBaseDependencies( ErrorMessageResolver errorMessageResolver ) {
+    public void setBaseDependencies( ErrorMessageResolver errorMessageResolver ) {
 
         this.errorMessageResolver = errorMessageResolver;
     }

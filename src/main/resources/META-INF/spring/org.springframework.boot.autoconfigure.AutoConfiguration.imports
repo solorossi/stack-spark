@@ -1,0 +1,2 @@
+org.solorossi.stackspark.config.SparkMessageSourceConfig
+org.solorossi.stackspark.config.SparkJpaConfig

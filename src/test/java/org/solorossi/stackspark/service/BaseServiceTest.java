@@ -68,6 +68,8 @@ public class BaseServiceTest {
         verify( repository ).deleteById( 1L );
     }
 
+    // TODO add tests for external ID
+
     static class ConcreteEntity extends BaseEntity {
 
         private Long id;
